@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sleep Buddy</title>
+
+  <!-- PWA bits: make it feel like a real app on the home screen -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1b1b3a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sleep Buddy">
+  <link rel="apple-touch-icon" href="icon-180.png">
+
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="day">
+  <div id="app">
+
+    <!-- TOP: clock + settings -->
+    <header id="top">
+      <div id="clock">--:--</div>
+      <div id="settings">
+        <div class="row">
+          <label for="alarm-time">Alarm</label>
+          <input type="time" id="alarm-time" value="07:00">
+        </div>
+        <div class="row">
+          <label for="sound">Sound</label>
+          <select id="sound"></select>
+        </div>
+        <div class="row small">
+          <input type="checkbox" id="awake" checked>
+          <label for="awake">Keep screen on</label>
+        </div>
+        <div class="row">
+          <button id="test-btn">Test sound</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MIDDLE: the character -->
+    <main id="stage">
+      <div id="scene">
+        <div id="pose">
+          <div id="box">
+            <div id="bed"><div id="pillow"></div></div>
+            <img id="character" src="Taishi.png" alt="Your sleepy buddy">
+            <div id="blanket"></div>
+          </div>
+        </div>
+        <div id="zzz">z Z z</div>
+      </div>
+    </main>
+
+    <!-- BOTTOM: dialogue + buttons -->
+    <footer id="bottom">
+      <div id="bubble"><span id="bubble-text">...</span></div>
+      <div id="buttons">
+        <button id="sleep-btn">Go to Sleep</button>
+        <button id="skip-btn">Lights out</button>
+        <button id="cancel-btn">I'm awake</button>
+        <button id="day-btn">Start the day</button>
+      </div>
+    </footer>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
